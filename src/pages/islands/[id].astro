@@ -37,7 +37,7 @@ const rendered = await Promise.all(visits.map(async (v) => {
 
   {rendered.map(({ v, Content, photos }) => (
     <article class="visit">
-      {v.data.sample && <p class="sample-banner">This is a <b>sample entry</b> to show the layout. Delete its folder once you've added your first real visit.</p>}
+      {v.data.sample && <p class="sample-banner"><b>Example entry.</b> The text, rating and best bit here are made up to show what goes where. Martin will replace them with the real story.</p>}
       {visits.length > 1 && <h2>{v.data.title ?? fmtDate(v.data.date)}</h2>}
       <div class="layout">
         <aside class="facts card">

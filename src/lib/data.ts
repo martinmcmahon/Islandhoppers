@@ -77,4 +77,14 @@ export function coverFor(v: Visit): ImageMetadata | undefined {
 export const fmtDate = (d: Date) =>
   d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
+// "12–13 July 2025", "13 July – 2 August 2024", or a single date.
+export function fmtRange(start: Date, end?: Date) {
+  if (!end || end.valueOf() === start.valueOf()) return fmtDate(start);
+  const sameMonth = start.getMonth() === end.getMonth() && start.getFullYear() === end.getFullYear();
+  if (sameMonth) return `${start.getDate()}–${fmtDate(end)}`;
+  const sameYear = start.getFullYear() === end.getFullYear();
+  const s = start.toLocaleDateString('en-GB', sameYear ? { day: 'numeric', month: 'long' } : { day: 'numeric', month: 'long', year: 'numeric' });
+  return `${s} – ${fmtDate(end)}`;
+}
+
 export const url = (path: string) => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${path.replace(/^\//, '')}`;

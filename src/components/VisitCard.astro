@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { coverFor, fmtDate, islandById, GROUP_COLOURS, url, type Visit } from '../lib/data';
+import { coverFor, fmtRange, islandById, GROUP_COLOURS, url, type Visit } from '../lib/data';
 interface Props { visit: Visit }
 const { visit } = Astro.props;
 const island = islandById.get(visit.data.island)!;
@@ -11,7 +11,7 @@ const cover = coverFor(visit);
   <div class="body">
     <span class="pill" style={`background:${GROUP_COLOURS[island.group]}`}>{island.group}</span>
     <h3>{visit.data.title ?? island.name}</h3>
-    <p class="muted">{fmtDate(visit.data.date)}{visit.data.rating != null && <> · {'⭐'.repeat(Math.round(visit.data.rating))}</>}</p>
+    <p class="muted">{fmtRange(visit.data.date, visit.data.endDate)}{visit.data.rating != null && <> · {'⭐'.repeat(Math.round(visit.data.rating))}</>}</p>
   </div>
 </a>
 <style>

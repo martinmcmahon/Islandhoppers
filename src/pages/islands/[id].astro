@@ -3,7 +3,7 @@ import { render } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Stamp from '../../components/Stamp.astro';
-import { getVisits, islandById, photosFor, fmtDate, GROUP_COLOURS, url, type Visit } from '../../lib/data';
+import { getVisits, islandById, photosFor, fmtDate, fmtRange, GROUP_COLOURS, url, type Visit } from '../../lib/data';
 
 export async function getStaticPaths() {
   const visits = await getVisits();
@@ -42,7 +42,7 @@ const rendered = await Promise.all(visits.map(async (v) => {
       <div class="layout">
         <aside class="facts card">
           <dl>
-            <dt>📅 When</dt><dd>{fmtDate(v.data.date)}</dd>
+            <dt>📅 When</dt><dd>{fmtRange(v.data.date, v.data.endDate)}</dd>
             {v.data.route && <><dt>⛴️ How we got there</dt><dd>{v.data.route}</dd></>}
             {v.data.weather && <><dt>🌦️ Weather</dt><dd>{v.data.weather}</dd></>}
             {v.data.rating != null && <><dt>⭐ His rating</dt><dd class="stars" aria-label={`${v.data.rating} out of 5`}>{'★'.repeat(Math.round(v.data.rating))}<span>{'★'.repeat(5 - Math.round(v.data.rating))}</span></dd></>}

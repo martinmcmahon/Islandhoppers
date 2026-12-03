@@ -14,6 +14,7 @@ const visits = defineCollection({
       island: z.enum(islandIds),
       title: z.string().optional(),
       date: z.coerce.date(),
+      endDate: z.coerce.date().optional(),
       route: z.string().optional(),
       weather: z.string().optional(),
       bestBit: z.string().optional(),

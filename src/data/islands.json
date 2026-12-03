@@ -42,6 +42,13 @@
   "lng": -2.785
  },
  {
+  "id": "craigleith",
+  "name": "Craigleith",
+  "group": "The Firth of Forth",
+  "lat": 56.072,
+  "lng": -2.718
+ },
+ {
   "id": "arran",
   "name": "Arran",
   "group": "The Firth of Clyde",

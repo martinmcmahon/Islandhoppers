@@ -1,6 +1,6 @@
 ---
 island: eriska
-date: 2024-04-18
+date: 2024-07-18
 route: ""
 weather: ""
 # rating: 5

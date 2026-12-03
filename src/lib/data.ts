@@ -35,7 +35,7 @@ export const GROUP_COLOURS: Record<string, string> = {
   'Loch & Inland Islands': '#4d7c0f',
 };
 
-export const allIslands = islands as (Omit<Island, 'bonus'> & { bonus?: boolean })[];
+export const allIslands = islands as (Omit<Island, 'bonus' | 'stampName'> & { bonus?: boolean; stampName?: string })[];
 export const mainIslands = allIslands.filter((i) => !i.bonus);
 export const islandById = new Map(allIslands.map((i) => [i.id, i]));
 

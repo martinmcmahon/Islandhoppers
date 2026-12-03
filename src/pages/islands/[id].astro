@@ -32,7 +32,7 @@ const rendered = await Promise.all(visits.map(async (v) => {
       <h1>{island.name}</h1>
       {visits.length > 1 && <p class="muted">We've been {visits.length} times!</p>}
     </div>
-    <Stamp name={island.name} date={visits[visits.length - 1].data.date} colour={colour} size={140} />
+    <Stamp name={island.stampName ?? island.name} date={visits[visits.length - 1].data.date} colour={colour} size={140} />
   </header>
 
   {rendered.map(({ v, Content, photos }) => (

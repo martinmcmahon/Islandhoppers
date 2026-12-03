@@ -298,7 +298,8 @@
   "name": "Lunga and the Treshnish Isles",
   "group": "The Isle of Mull Group",
   "lat": 56.49,
-  "lng": -6.42
+  "lng": -6.42,
+  "stampName": "Lunga & Treshnish"
  },
  {
   "id": "eorsa",

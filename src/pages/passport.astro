@@ -20,7 +20,7 @@ const tilts = [-9, 6, -3, 11, -12, 4, -6, 8];
       const isl = islandById.get(v.data.island)!;
       return (
         <a class="stamp-link" href={url(`/islands/${isl.id}/`)} title={count > 1 ? `${isl.name}: ${count} visits` : isl.name}>
-          <Stamp name={isl.name} date={v.data.date} colour={GROUP_COLOURS[isl.group]} tilt={tilts[n % tilts.length]} />
+          <Stamp name={isl.stampName ?? isl.name} date={v.data.date} colour={GROUP_COLOURS[isl.group]} tilt={tilts[n % tilts.length]} />
           {count > 1 && <span class="times" style={`background:${GROUP_COLOURS[isl.group]}`}>×{count}</span>}
         </a>
       );

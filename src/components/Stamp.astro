@@ -5,6 +5,8 @@ const { name, date, colour, size = 150, tilt = -8 } = Astro.props;
 const id = `arc-${Math.random().toString(36).slice(2, 8)}`;
 const top = `${id}-t`, bottom = `${id}-b`;
 const label = name.toUpperCase().replace(/\s*\(.*\)/, '');
+// Shrink long names so they fit on the top arc (about 205 units long).
+const fontSize = Math.min(19, Math.max(10, (205 / label.length - 2) / 0.7));
 const when = date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
 ---
 <svg class="stamp" width={size} height={size} viewBox="0 0 200 200" style={`transform: rotate(${tilt}deg); color:${colour}`} role="img" aria-label={`Stamp: ${name}, ${when}`}>
@@ -15,7 +17,7 @@ const when = date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', 
   <circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="6" />
   <circle cx="100" cy="100" r="84" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 4" />
   <circle cx="100" cy="100" r="56" fill="none" stroke="currentColor" stroke-width="2" />
-  <text font-family="Fraunces, Georgia, serif" font-weight="700" font-size={label.length > 14 ? 15 : 19} letter-spacing="2" fill="currentColor">
+  <text font-family="Fraunces, Georgia, serif" font-weight="700" font-size={fontSize.toFixed(1)} letter-spacing="2" fill="currentColor">
     <textPath href={`#${top}`} startOffset="50%" text-anchor="middle">{label}</textPath>
   </text>
   <text font-family="Source Sans 3, sans-serif" font-weight="700" font-size="13" letter-spacing="3" fill="currentColor">

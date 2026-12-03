@@ -18,6 +18,9 @@ export const GROUPS = [
   'Shetland',
 ] as const;
 
+// Bonus sections are shown separately and don't count towards the main total.
+export const BONUS_GROUPS = ['Loch & Inland Islands'] as const;
+
 export const GROUP_COLOURS: Record<string, string> = {
   'The Firth of Forth': '#b45309',
   'The Firth of Clyde': '#c2410c',
@@ -29,9 +32,11 @@ export const GROUP_COLOURS: Record<string, string> = {
   'The Outer Hebrides': '#1d4ed8',
   Orkney: '#7c3aed',
   Shetland: '#be123c',
+  'Loch & Inland Islands': '#4d7c0f',
 };
 
-export const allIslands: Island[] = islands;
+export const allIslands = islands as (Omit<Island, 'bonus'> & { bonus?: boolean })[];
+export const mainIslands = allIslands.filter((i) => !i.bonus);
 export const islandById = new Map(allIslands.map((i) => [i.id, i]));
 
 export async function getVisits(): Promise<Visit[]> {

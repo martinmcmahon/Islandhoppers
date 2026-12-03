@@ -992,5 +992,13 @@
   "group": "Shetland",
   "lat": 60.13,
   "lng": -2.07
+ },
+ {
+  "id": "inchcailloch",
+  "name": "Inchcailloch",
+  "group": "Loch & Inland Islands",
+  "lat": 56.077,
+  "lng": -4.556,
+  "bonus": true
  }
 ]

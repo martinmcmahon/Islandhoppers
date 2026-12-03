@@ -1,12 +1,12 @@
 ---
-import { allIslands, GROUPS, GROUP_COLOURS } from '../lib/data';
+import { allIslands, mainIslands, GROUPS, BONUS_GROUPS, GROUP_COLOURS } from '../lib/data';
 interface Props { visited: Set<string> }
 const { visited } = Astro.props;
-const total = allIslands.length;
-const done = allIslands.filter((i) => visited.has(i.id)).length;
-const groups = GROUPS.map((g) => {
+const total = mainIslands.length;
+const done = mainIslands.filter((i) => visited.has(i.id)).length;
+const groups = [...GROUPS, ...BONUS_GROUPS].map((g) => {
   const list = allIslands.filter((i) => i.group === g);
-  return { name: g, total: list.length, done: list.filter((i) => visited.has(i.id)).length };
+  return { name: g, bonus: (BONUS_GROUPS as readonly string[]).includes(g), total: list.length, done: list.filter((i) => visited.has(i.id)).length };
 });
 ---
 <section class="tracker card">
@@ -20,8 +20,8 @@ const groups = GROUPS.map((g) => {
   </div>
   <ul class="groups">
     {groups.map((g) => (
-      <li>
-        <div class="row"><span><i style={`background:${GROUP_COLOURS[g.name]}`}></i>{g.name}</span><b>{g.done}/{g.total}</b></div>
+      <li class={g.bonus ? 'bonus' : ''}>
+        <div class="row"><span><i style={`background:${GROUP_COLOURS[g.name]}`}></i>{g.name}{g.bonus && <em> · bonus</em>}</span><b>{g.done}/{g.total}</b></div>
         <div class="bar small"><div style={`width:${(g.done / g.total) * 100}%;background:${GROUP_COLOURS[g.name]}`}></div></div>
       </li>
     ))}
@@ -41,5 +41,7 @@ const groups = GROUPS.map((g) => {
   .bar.small { height: 8px; }
   .groups { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; }
   .row { display: flex; justify-content: space-between; font-weight: 600; font-size: .95rem; margin-bottom: .2rem; }
+  li.bonus { border-top: 1px dashed var(--line); padding-top: .7rem; }
+  .row em { font-style: normal; font-weight: 600; color: var(--muted); font-size: .85rem; }
   .row i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: .45rem; }
 </style>

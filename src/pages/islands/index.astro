@@ -1,17 +1,17 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { allIslands, GROUPS, GROUP_COLOURS, visitedIslandIds, url } from '../../lib/data';
+import { allIslands, GROUPS, BONUS_GROUPS, GROUP_COLOURS, visitedIslandIds, url } from '../../lib/data';
 const visited = await visitedIslandIds();
 ---
 <Base title="All islands">
   <h1>All the islands</h1>
   <p class="muted">Ticked ones are done. The rest are waiting for us.</p>
-  {GROUPS.map((g) => {
+  {[...GROUPS, ...BONUS_GROUPS].map((g) => {
     const list = allIslands.filter((i) => i.group === g).sort((a, b) => a.name.localeCompare(b.name));
     const done = list.filter((i) => visited.has(i.id)).length;
     return (
       <section class="group">
-        <h2><i style={`background:${GROUP_COLOURS[g]}`}></i>{g} <small>{done}/{list.length}</small></h2>
+        <h2><i style={`background:${GROUP_COLOURS[g]}`}></i>{g} <small>{done}/{list.length}{(BONUS_GROUPS as readonly string[]).includes(g) && ' · bonus, not in the main total'}</small></h2>
         <ul>
           {list.map((i) => visited.has(i.id)
             ? <li class="done"><a href={url(`/islands/${i.id}/`)}>✅ {i.name}</a></li>

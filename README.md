@@ -1,4 +1,4 @@
-# Island Hopping
+# Island Hoppers
 
 Our record of visiting every inhabited Scottish island. Built with [Astro](https://astro.build) and hosted free on GitHub Pages.
 

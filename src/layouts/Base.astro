@@ -3,7 +3,7 @@ import '../styles/global.css';
 import { url } from '../lib/data';
 interface Props { title?: string; description?: string }
 const { title, description = 'Our adventure to visit every inhabited Scottish island, one ferry at a time.' } = Astro.props;
-const fullTitle = title ? `${title} · Island Hopping` : 'Island Hopping';
+const fullTitle = title ? `${title} · Island Hoppers` : 'Island Hoppers';
 ---
 <!doctype html>
 <html lang="en-GB">
@@ -21,7 +21,7 @@ const fullTitle = title ? `${title} · Island Hopping` : 'Island Hopping';
   <body>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href={url('/')}>⛴️ Island Hopping</a>
+        <a class="brand" href={url('/')}>⛴️ Island Hoppers</a>
         <nav>
           <a href={url('/')}>Map</a>
           <a href={url('/islands/')}>All islands</a>

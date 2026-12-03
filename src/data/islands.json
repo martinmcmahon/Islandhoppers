@@ -98,6 +98,27 @@
   "lng": -5.58
  },
  {
+  "id": "pladda",
+  "name": "Pladda",
+  "group": "The Firth of Clyde",
+  "lat": 55.428,
+  "lng": -5.118
+ },
+ {
+  "id": "ailsa-craig",
+  "name": "Ailsa Craig",
+  "group": "The Firth of Clyde",
+  "lat": 55.252,
+  "lng": -5.116
+ },
+ {
+  "id": "davaar-island",
+  "name": "Davaar Island",
+  "group": "The Firth of Clyde",
+  "lat": 55.42,
+  "lng": -5.54
+ },
+ {
   "id": "islay",
   "name": "Islay",
   "group": "Islay, Jura & Colonsay",

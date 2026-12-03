@@ -1,0 +1,66 @@
+# Island Hopping
+
+Our record of visiting every inhabited Scottish island. Built with [Astro](https://astro.build) and hosted free on GitHub Pages.
+
+- **Home**: progress tracker by island group, a map with every island pinned (visited ones filled in), and the latest visits.
+- **All islands**: the full checklist.
+- **Passport**: a stamp for every island, in the order we got them.
+- **Island pages**: date, route, weather, his rating, "the best bit, in his words", the journal and a photo gallery.
+
+## Adding a visit
+
+The easy way, in the GitHub website (no software needed):
+
+1. Open `src/content/visits/` and click **Add file → Create new file**.
+2. Name it `mull-2027/index.md` (any folder name works; island + year keeps it tidy).
+3. Paste this and fill it in:
+
+   ```markdown
+   ---
+   island: mull
+   date: 2027-05-02
+   route: CalMac from Oban to Craignure
+   weather: Sideways rain, then glorious sun
+   rating: 5
+   bestBit: "We saw a sea eagle!"
+   captions:
+     tobermory.jpg: The coloured houses in Tobermory
+   ---
+
+   A few paragraphs about the day.
+   ```
+
+4. Commit. Then open the new folder, click **Add file → Upload files**, and drag in the photos.
+5. The site rebuilds itself in a couple of minutes.
+
+The `island` value must be one of the ids in `src/data/islands.json` (lower case, hyphens, e.g. `great-cumbrae`, `north-uist`, `rum`, `sanday-orkney`). Everything except `island` and `date` is optional.
+
+### Photos
+
+- Drop them straight from your phone into the visit folder, as JPG, PNG or WebP. They're resized and converted automatically when the site builds, so pages stay quick on a ferry signal.
+- They appear in filename order. Prefix with `01-`, `02-` to control it.
+- The first photo is the cover unless you add `cover: ./favourite.jpg`.
+- iPhone HEIC photos need converting to JPG first (on iPhone: Settings → Camera → Formats → Most Compatible).
+- Keep each original under about 10 MB.
+
+### On a computer
+
+```bash
+npm install
+npm run new-visit -- "Mull" 2027-05-02   # creates the folder and a template
+npm run dev                              # preview at http://localhost:4321
+```
+
+Going back to the same island? Just add another folder (e.g. `mull-2028`). Both visits show on the island's page.
+
+## The island list
+
+`src/data/islands.json` lists 86 inhabited islands in five groups with approximate coordinates. Add, remove or move islands there and the tracker, map and checklist update.
+
+## The sample entry
+
+`src/content/visits/great-cumbrae-2026/` is a made-up example with placeholder photos. Delete that folder once your first real visit is in.
+
+## Hosting
+
+`.github/workflows/deploy.yml` builds and publishes to GitHub Pages on every push to `main`. In the repository go to **Settings → Pages** and set **Source** to **GitHub Actions** once.

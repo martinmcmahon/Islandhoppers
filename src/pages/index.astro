@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import IslandMap from '../components/IslandMap.astro';
+import Tracker from '../components/Tracker.astro';
+import VisitCard from '../components/VisitCard.astro';
+import { getVisits, visitedIslandIds } from '../lib/data';
+const visits = await getVisits();
+const visited = await visitedIslandIds();
+---
+<Base>
+  <section class="hero">
+    <h1>Every Scottish island. One small explorer.</h1>
+    <p class="lede">A dad and his son, a stack of ferry tickets, and a plan to set foot on every inhabited island in Scotland. Here's how far we've got.</p>
+  </section>
+  <Tracker visited={visited} />
+  <section class="block">
+    <h2>The map</h2>
+    <IslandMap visited={visited} />
+  </section>
+  <section class="block">
+    <h2>Latest adventures</h2>
+    {visits.length === 0 ? <p class="muted">No visits yet. The first ferry awaits!</p> : (
+      <div class="grid">{visits.slice(0, 6).map((v) => <VisitCard visit={v} />)}</div>
+    )}
+  </section>
+</Base>
+<style>
+  .hero { padding: .5rem 0 1.6rem; max-width: 760px; }
+  .lede { font-size: 1.2rem; color: var(--muted); margin: 0; }
+  .block { margin-top: 2.6rem; }
+  .grid { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+</style>

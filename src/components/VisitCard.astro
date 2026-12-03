@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import { coverFor, fmtDate, islandById, GROUP_COLOURS, url, type Visit } from '../lib/data';
+interface Props { visit: Visit }
+const { visit } = Astro.props;
+const island = islandById.get(visit.data.island)!;
+const cover = coverFor(visit);
+---
+<a class="visit card" href={url(`/islands/${island.id}/`)}>
+  {cover ? <Image src={cover} alt="" widths={[360, 720]} sizes="(min-width: 820px) 340px, 100vw" class="thumb" /> : <div class="thumb empty">⛴️</div>}
+  <div class="body">
+    <span class="pill" style={`background:${GROUP_COLOURS[island.group]}`}>{island.group}</span>
+    <h3>{visit.data.title ?? island.name}</h3>
+    <p class="muted">{fmtDate(visit.data.date)}{visit.data.rating != null && <> · {'⭐'.repeat(Math.round(visit.data.rating))}</>}</p>
+  </div>
+</a>
+<style>
+  .visit { display: block; text-decoration: none; color: inherit; overflow: hidden; transition: transform .15s; }
+  .visit:hover { transform: translateY(-3px); }
+  .thumb { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  .thumb.empty { display: grid; place-content: center; font-size: 3rem; background: var(--sand); }
+  .body { padding: .9rem 1rem 1rem; }
+  .body h3 { margin: .45rem 0 .1rem; font-size: 1.3rem; }
+  .body p { margin: 0; font-size: .95rem; }
+</style>

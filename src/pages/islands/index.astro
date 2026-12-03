@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import { allIslands, GROUPS, GROUP_COLOURS, visitedIslandIds, url } from '../../lib/data';
+const visited = await visitedIslandIds();
+---
+<Base title="All islands">
+  <h1>All the islands</h1>
+  <p class="muted">Ticked ones are done. The rest are waiting for us.</p>
+  {GROUPS.map((g) => {
+    const list = allIslands.filter((i) => i.group === g).sort((a, b) => a.name.localeCompare(b.name));
+    const done = list.filter((i) => visited.has(i.id)).length;
+    return (
+      <section class="group">
+        <h2><i style={`background:${GROUP_COLOURS[g]}`}></i>{g} <small>{done}/{list.length}</small></h2>
+        <ul>
+          {list.map((i) => visited.has(i.id)
+            ? <li class="done"><a href={url(`/islands/${i.id}/`)}>✅ {i.name}</a></li>
+            : <li>⬜ {i.name}</li>)}
+        </ul>
+      </section>
+    );
+  })}
+</Base>
+<style>
+  .group { margin-top: 2rem; }
+  .group h2 { display: flex; align-items: center; gap: .6rem; }
+  .group h2 i { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
+  .group small { font: 600 1rem 'Source Sans 3', sans-serif; color: var(--muted); }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .35rem 1.2rem; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+  li { color: var(--muted); }
+  li.done a { font-weight: 700; color: var(--sea); text-decoration: none; }
+  li.done a:hover { text-decoration: underline; }
+</style>

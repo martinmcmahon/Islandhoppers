@@ -1,0 +1,41 @@
+:root {
+  --sea: #0b3954;
+  --sea-2: #145c80;
+  --foam: #eef3f2;
+  --sand: #dfe8e4;
+  --ink: #1f2933;
+  --muted: #5b6770;
+  --card: #ffffff;
+  --line: #cfdcd8;
+  --accent: #e07a2f;
+  --heather: #8e5a9b;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgb(0 0 0 / .06), 0 6px 20px rgb(11 57 84 / .08);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--foam);
+  color: var(--ink);
+  font: 17px/1.6 'Source Sans 3', system-ui, sans-serif;
+}
+h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; line-height: 1.15; color: var(--sea); margin: 0 0 .4em; }
+h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; }
+h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); }
+a { color: var(--sea-2); }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+.site-header { background: var(--sea); color: #fff; }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: .8rem; padding-bottom: .8rem; flex-wrap: wrap; }
+.brand { color: #fff; text-decoration: none; font-family: 'Fraunces', serif; font-weight: 700; font-size: 1.3rem; display: flex; gap: .5rem; align-items: center; }
+.site-header nav { display: flex; gap: 1.2rem; }
+.site-header nav a { color: #cfe6f2; text-decoration: none; font-weight: 600; }
+.site-header nav a:hover { color: #fff; }
+main { padding: 2rem 0 4rem; }
+.site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; padding: 1.5rem 0 2.5rem; }
+.card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); }
+.pill { display: inline-block; font-size: .8rem; font-weight: 700; letter-spacing: .02em; padding: .15rem .6rem; border-radius: 999px; color: #fff; }
+.muted { color: var(--muted); }
+.sample-banner { background: #fff4d6; border: 1px dashed #d4a72c; padding: .6rem .9rem; border-radius: 10px; font-size: .95rem; margin-bottom: 1.5rem; }

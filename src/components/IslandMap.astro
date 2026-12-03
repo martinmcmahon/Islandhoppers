@@ -1,0 +1,61 @@
+---
+import { allIslands, GROUP_COLOURS, url } from '../lib/data';
+import land from '../data/scotland-land.json';
+interface Props { visited: Set<string> }
+const { visited } = Astro.props;
+const points = allIslands.map((i) => ({
+  ...i,
+  visited: visited.has(i.id),
+  colour: GROUP_COLOURS[i.group],
+  href: visited.has(i.id) ? url(`/islands/${i.id}/`) : null,
+}));
+---
+<div class="map-wrap card">
+  <div id="island-map" data-points={JSON.stringify(points)} data-land={JSON.stringify(land)} aria-label="Map of Scottish islands"></div>
+  <div class="legend">
+    <span><i class="dot visited"></i>Visited (tap to read)</span>
+    <span><i class="dot"></i>Still to visit</span>
+  </div>
+</div>
+<script>
+  import L from 'leaflet';
+  import 'leaflet/dist/leaflet.css';
+
+  const el = document.getElementById('island-map')!;
+  const points = JSON.parse(el.dataset.points!);
+  const map = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.25 }).fitBounds([[55.2, -7.8], [60.85, -0.6]]);
+  // A simple coastline drawn underneath the map tiles, so the map still makes sense offline.
+  map.createPane('land').style.zIndex = '150';
+  L.geoJSON(JSON.parse(el.dataset.land!), {
+    pane: 'land', interactive: false,
+    style: { color: '#8fa89a', weight: 1, fillColor: '#e7e2d3', fillOpacity: 1 },
+  }).addTo(map);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+    subdomains: 'abcd',
+    maxZoom: 18,
+  }).addTo(map);
+
+  for (const p of points) {
+    const m = L.circleMarker([p.lat, p.lng], {
+      radius: p.visited ? 9 : 5,
+      color: p.visited ? '#fff' : p.colour,
+      weight: p.visited ? 3 : 1.5,
+      fillColor: p.colour,
+      fillOpacity: p.visited ? 1 : 0.15,
+    }).addTo(map);
+    const body = p.visited
+      ? `<strong>${p.name}</strong><br><a href="${p.href}">Read our visit →</a>`
+      : `<strong>${p.name}</strong><br><span style="color:#5b6770">${p.group} · not yet!</span>`;
+    m.bindPopup(body);
+    m.bindTooltip(p.name, { direction: 'top', offset: [0, -6] });
+    if (p.visited) m.bringToFront();
+  }
+</script>
+<style>
+  .map-wrap { overflow: hidden; }
+  #island-map { height: min(78vh, 680px); min-height: 420px; background: #aad3df; }
+  .legend { display: flex; gap: 1.4rem; padding: .7rem 1rem; font-size: .9rem; color: var(--muted); flex-wrap: wrap; }
+  .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--sea-2); margin-right: .4rem; vertical-align: -1px; background: rgb(20 92 128 / .15); }
+  .dot.visited { background: var(--accent); border: 2px solid #fff; box-shadow: 0 0 0 1px var(--accent); }
+</style>

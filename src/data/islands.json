@@ -1,0 +1,604 @@
+[
+ {
+  "id": "arran",
+  "name": "Arran",
+  "group": "Clyde",
+  "lat": 55.58,
+  "lng": -5.22
+ },
+ {
+  "id": "bute",
+  "name": "Bute",
+  "group": "Clyde",
+  "lat": 55.83,
+  "lng": -5.08
+ },
+ {
+  "id": "great-cumbrae",
+  "name": "Great Cumbrae",
+  "group": "Clyde",
+  "lat": 55.77,
+  "lng": -4.92
+ },
+ {
+  "id": "little-cumbrae",
+  "name": "Little Cumbrae",
+  "group": "Clyde",
+  "lat": 55.72,
+  "lng": -4.96
+ },
+ {
+  "id": "holy-isle",
+  "name": "Holy Isle",
+  "group": "Clyde",
+  "lat": 55.53,
+  "lng": -5.07
+ },
+ {
+  "id": "inchmarnock",
+  "name": "Inchmarnock",
+  "group": "Clyde",
+  "lat": 55.79,
+  "lng": -5.15
+ },
+ {
+  "id": "sanda",
+  "name": "Sanda",
+  "group": "Clyde",
+  "lat": 55.28,
+  "lng": -5.58
+ },
+ {
+  "id": "islay",
+  "name": "Islay",
+  "group": "Inner Hebrides",
+  "lat": 55.77,
+  "lng": -6.2
+ },
+ {
+  "id": "jura",
+  "name": "Jura",
+  "group": "Inner Hebrides",
+  "lat": 55.95,
+  "lng": -5.95
+ },
+ {
+  "id": "gigha",
+  "name": "Gigha",
+  "group": "Inner Hebrides",
+  "lat": 55.68,
+  "lng": -5.74
+ },
+ {
+  "id": "colonsay",
+  "name": "Colonsay",
+  "group": "Inner Hebrides",
+  "lat": 56.07,
+  "lng": -6.2
+ },
+ {
+  "id": "oronsay",
+  "name": "Oronsay",
+  "group": "Inner Hebrides",
+  "lat": 56.02,
+  "lng": -6.25
+ },
+ {
+  "id": "mull",
+  "name": "Mull",
+  "group": "Inner Hebrides",
+  "lat": 56.45,
+  "lng": -5.95
+ },
+ {
+  "id": "iona",
+  "name": "Iona",
+  "group": "Inner Hebrides",
+  "lat": 56.33,
+  "lng": -6.41
+ },
+ {
+  "id": "ulva",
+  "name": "Ulva",
+  "group": "Inner Hebrides",
+  "lat": 56.48,
+  "lng": -6.2
+ },
+ {
+  "id": "gometra",
+  "name": "Gometra",
+  "group": "Inner Hebrides",
+  "lat": 56.49,
+  "lng": -6.29
+ },
+ {
+  "id": "inch-kenneth",
+  "name": "Inch Kenneth",
+  "group": "Inner Hebrides",
+  "lat": 56.44,
+  "lng": -6.15
+ },
+ {
+  "id": "erraid",
+  "name": "Erraid",
+  "group": "Inner Hebrides",
+  "lat": 56.29,
+  "lng": -6.36
+ },
+ {
+  "id": "coll",
+  "name": "Coll",
+  "group": "Inner Hebrides",
+  "lat": 56.63,
+  "lng": -6.55
+ },
+ {
+  "id": "tiree",
+  "name": "Tiree",
+  "group": "Inner Hebrides",
+  "lat": 56.5,
+  "lng": -6.88
+ },
+ {
+  "id": "lismore",
+  "name": "Lismore",
+  "group": "Inner Hebrides",
+  "lat": 56.52,
+  "lng": -5.5
+ },
+ {
+  "id": "kerrera",
+  "name": "Kerrera",
+  "group": "Inner Hebrides",
+  "lat": 56.4,
+  "lng": -5.55
+ },
+ {
+  "id": "seil",
+  "name": "Seil",
+  "group": "Inner Hebrides",
+  "lat": 56.3,
+  "lng": -5.6
+ },
+ {
+  "id": "easdale",
+  "name": "Easdale",
+  "group": "Inner Hebrides",
+  "lat": 56.29,
+  "lng": -5.66
+ },
+ {
+  "id": "luing",
+  "name": "Luing",
+  "group": "Inner Hebrides",
+  "lat": 56.23,
+  "lng": -5.64
+ },
+ {
+  "id": "shuna",
+  "name": "Shuna",
+  "group": "Inner Hebrides",
+  "lat": 56.21,
+  "lng": -5.6
+ },
+ {
+  "id": "danna",
+  "name": "Danna",
+  "group": "Inner Hebrides",
+  "lat": 55.95,
+  "lng": -5.69
+ },
+ {
+  "id": "eilean-shona",
+  "name": "Eilean Shona",
+  "group": "Inner Hebrides",
+  "lat": 56.79,
+  "lng": -5.85
+ },
+ {
+  "id": "skye",
+  "name": "Skye",
+  "group": "Inner Hebrides",
+  "lat": 57.3,
+  "lng": -6.2
+ },
+ {
+  "id": "raasay",
+  "name": "Raasay",
+  "group": "Inner Hebrides",
+  "lat": 57.4,
+  "lng": -6.05
+ },
+ {
+  "id": "scalpay-skye",
+  "name": "Scalpay (Skye)",
+  "group": "Inner Hebrides",
+  "lat": 57.3,
+  "lng": -5.97
+ },
+ {
+  "id": "soay",
+  "name": "Soay",
+  "group": "Inner Hebrides",
+  "lat": 57.15,
+  "lng": -6.22
+ },
+ {
+  "id": "eigg",
+  "name": "Eigg",
+  "group": "Inner Hebrides",
+  "lat": 56.9,
+  "lng": -6.17
+ },
+ {
+  "id": "muck",
+  "name": "Muck",
+  "group": "Inner Hebrides",
+  "lat": 56.83,
+  "lng": -6.24
+ },
+ {
+  "id": "rum",
+  "name": "Rùm",
+  "group": "Inner Hebrides",
+  "lat": 57.0,
+  "lng": -6.33
+ },
+ {
+  "id": "canna",
+  "name": "Canna",
+  "group": "Inner Hebrides",
+  "lat": 57.06,
+  "lng": -6.55
+ },
+ {
+  "id": "sanday-small-isles",
+  "name": "Sanday (Small Isles)",
+  "group": "Inner Hebrides",
+  "lat": 57.05,
+  "lng": -6.49
+ },
+ {
+  "id": "isle-of-ewe",
+  "name": "Isle of Ewe",
+  "group": "Inner Hebrides",
+  "lat": 57.83,
+  "lng": -5.62
+ },
+ {
+  "id": "tanera-mor",
+  "name": "Tanera Mòr",
+  "group": "Inner Hebrides",
+  "lat": 58.0,
+  "lng": -5.4
+ },
+ {
+  "id": "isle-martin",
+  "name": "Isle Martin",
+  "group": "Inner Hebrides",
+  "lat": 57.94,
+  "lng": -5.22
+ },
+ {
+  "id": "lewis",
+  "name": "Lewis",
+  "group": "Outer Hebrides",
+  "lat": 58.2,
+  "lng": -6.6
+ },
+ {
+  "id": "harris",
+  "name": "Harris",
+  "group": "Outer Hebrides",
+  "lat": 57.85,
+  "lng": -6.85
+ },
+ {
+  "id": "great-bernera",
+  "name": "Great Bernera",
+  "group": "Outer Hebrides",
+  "lat": 58.22,
+  "lng": -6.85
+ },
+ {
+  "id": "scalpay-harris",
+  "name": "Scalpay (Harris)",
+  "group": "Outer Hebrides",
+  "lat": 57.86,
+  "lng": -6.67
+ },
+ {
+  "id": "berneray",
+  "name": "Berneray",
+  "group": "Outer Hebrides",
+  "lat": 57.71,
+  "lng": -7.18
+ },
+ {
+  "id": "north-uist",
+  "name": "North Uist",
+  "group": "Outer Hebrides",
+  "lat": 57.6,
+  "lng": -7.3
+ },
+ {
+  "id": "baleshare",
+  "name": "Baleshare",
+  "group": "Outer Hebrides",
+  "lat": 57.53,
+  "lng": -7.37
+ },
+ {
+  "id": "grimsay",
+  "name": "Grimsay",
+  "group": "Outer Hebrides",
+  "lat": 57.48,
+  "lng": -7.23
+ },
+ {
+  "id": "flodaigh",
+  "name": "Flodaigh",
+  "group": "Outer Hebrides",
+  "lat": 57.48,
+  "lng": -7.27
+ },
+ {
+  "id": "benbecula",
+  "name": "Benbecula",
+  "group": "Outer Hebrides",
+  "lat": 57.44,
+  "lng": -7.32
+ },
+ {
+  "id": "south-uist",
+  "name": "South Uist",
+  "group": "Outer Hebrides",
+  "lat": 57.25,
+  "lng": -7.33
+ },
+ {
+  "id": "eriskay",
+  "name": "Eriskay",
+  "group": "Outer Hebrides",
+  "lat": 57.07,
+  "lng": -7.29
+ },
+ {
+  "id": "barra",
+  "name": "Barra",
+  "group": "Outer Hebrides",
+  "lat": 56.98,
+  "lng": -7.47
+ },
+ {
+  "id": "vatersay",
+  "name": "Vatersay",
+  "group": "Outer Hebrides",
+  "lat": 56.93,
+  "lng": -7.53
+ },
+ {
+  "id": "orkney-mainland",
+  "name": "Orkney Mainland",
+  "group": "Orkney",
+  "lat": 59.0,
+  "lng": -3.1
+ },
+ {
+  "id": "hoy",
+  "name": "Hoy",
+  "group": "Orkney",
+  "lat": 58.85,
+  "lng": -3.3
+ },
+ {
+  "id": "south-ronaldsay",
+  "name": "South Ronaldsay",
+  "group": "Orkney",
+  "lat": 58.78,
+  "lng": -2.96
+ },
+ {
+  "id": "burray",
+  "name": "Burray",
+  "group": "Orkney",
+  "lat": 58.85,
+  "lng": -2.9
+ },
+ {
+  "id": "flotta",
+  "name": "Flotta",
+  "group": "Orkney",
+  "lat": 58.83,
+  "lng": -3.12
+ },
+ {
+  "id": "graemsay",
+  "name": "Graemsay",
+  "group": "Orkney",
+  "lat": 58.93,
+  "lng": -3.27
+ },
+ {
+  "id": "shapinsay",
+  "name": "Shapinsay",
+  "group": "Orkney",
+  "lat": 59.05,
+  "lng": -2.85
+ },
+ {
+  "id": "rousay",
+  "name": "Rousay",
+  "group": "Orkney",
+  "lat": 59.16,
+  "lng": -3.04
+ },
+ {
+  "id": "egilsay",
+  "name": "Egilsay",
+  "group": "Orkney",
+  "lat": 59.15,
+  "lng": -2.93
+ },
+ {
+  "id": "wyre",
+  "name": "Wyre",
+  "group": "Orkney",
+  "lat": 59.12,
+  "lng": -2.98
+ },
+ {
+  "id": "gairsay",
+  "name": "Gairsay",
+  "group": "Orkney",
+  "lat": 59.08,
+  "lng": -2.97
+ },
+ {
+  "id": "eday",
+  "name": "Eday",
+  "group": "Orkney",
+  "lat": 59.19,
+  "lng": -2.78
+ },
+ {
+  "id": "stronsay",
+  "name": "Stronsay",
+  "group": "Orkney",
+  "lat": 59.1,
+  "lng": -2.6
+ },
+ {
+  "id": "sanday-orkney",
+  "name": "Sanday (Orkney)",
+  "group": "Orkney",
+  "lat": 59.25,
+  "lng": -2.55
+ },
+ {
+  "id": "north-ronaldsay",
+  "name": "North Ronaldsay",
+  "group": "Orkney",
+  "lat": 59.37,
+  "lng": -2.43
+ },
+ {
+  "id": "westray",
+  "name": "Westray",
+  "group": "Orkney",
+  "lat": 59.29,
+  "lng": -2.98
+ },
+ {
+  "id": "papa-westray",
+  "name": "Papa Westray",
+  "group": "Orkney",
+  "lat": 59.35,
+  "lng": -2.9
+ },
+ {
+  "id": "auskerry",
+  "name": "Auskerry",
+  "group": "Orkney",
+  "lat": 59.03,
+  "lng": -2.57
+ },
+ {
+  "id": "shetland-mainland",
+  "name": "Shetland Mainland",
+  "group": "Shetland",
+  "lat": 60.3,
+  "lng": -1.25
+ },
+ {
+  "id": "yell",
+  "name": "Yell",
+  "group": "Shetland",
+  "lat": 60.6,
+  "lng": -1.1
+ },
+ {
+  "id": "unst",
+  "name": "Unst",
+  "group": "Shetland",
+  "lat": 60.75,
+  "lng": -0.88
+ },
+ {
+  "id": "fetlar",
+  "name": "Fetlar",
+  "group": "Shetland",
+  "lat": 60.61,
+  "lng": -0.87
+ },
+ {
+  "id": "whalsay",
+  "name": "Whalsay",
+  "group": "Shetland",
+  "lat": 60.36,
+  "lng": -0.99
+ },
+ {
+  "id": "out-skerries",
+  "name": "Out Skerries",
+  "group": "Shetland",
+  "lat": 60.42,
+  "lng": -0.75
+ },
+ {
+  "id": "bressay",
+  "name": "Bressay",
+  "group": "Shetland",
+  "lat": 60.14,
+  "lng": -1.1
+ },
+ {
+  "id": "muckle-roe",
+  "name": "Muckle Roe",
+  "group": "Shetland",
+  "lat": 60.37,
+  "lng": -1.43
+ },
+ {
+  "id": "trondra",
+  "name": "Trondra",
+  "group": "Shetland",
+  "lat": 60.11,
+  "lng": -1.28
+ },
+ {
+  "id": "west-burra",
+  "name": "West Burra",
+  "group": "Shetland",
+  "lat": 60.08,
+  "lng": -1.35
+ },
+ {
+  "id": "east-burra",
+  "name": "East Burra",
+  "group": "Shetland",
+  "lat": 60.07,
+  "lng": -1.32
+ },
+ {
+  "id": "papa-stour",
+  "name": "Papa Stour",
+  "group": "Shetland",
+  "lat": 60.33,
+  "lng": -1.69
+ },
+ {
+  "id": "foula",
+  "name": "Foula",
+  "group": "Shetland",
+  "lat": 60.13,
+  "lng": -2.07
+ },
+ {
+  "id": "fair-isle",
+  "name": "Fair Isle",
+  "group": "Shetland",
+  "lat": 59.53,
+  "lng": -1.63
+ }
+]

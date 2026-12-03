@@ -1,0 +1,29 @@
+---
+// A passport-style stamp for an island visit.
+interface Props { name: string; date: Date; colour: string; size?: number; tilt?: number }
+const { name, date, colour, size = 150, tilt = -8 } = Astro.props;
+const id = `arc-${Math.random().toString(36).slice(2, 8)}`;
+const top = `${id}-t`, bottom = `${id}-b`;
+const label = name.toUpperCase().replace(/\s*\(.*\)/, '');
+const when = date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
+---
+<svg class="stamp" width={size} height={size} viewBox="0 0 200 200" style={`transform: rotate(${tilt}deg); color:${colour}`} role="img" aria-label={`Stamp: ${name}, ${when}`}>
+  <defs>
+    <path id={top} d="M 32,100 a 68,68 0 0,1 136,0" />
+    <path id={bottom} d="M 22,100 a 78,78 0 0,0 156,0" />
+  </defs>
+  <circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="6" />
+  <circle cx="100" cy="100" r="84" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 4" />
+  <circle cx="100" cy="100" r="56" fill="none" stroke="currentColor" stroke-width="2" />
+  <text font-family="Fraunces, Georgia, serif" font-weight="700" font-size={label.length > 14 ? 15 : 19} letter-spacing="2" fill="currentColor">
+    <textPath href={`#${top}`} startOffset="50%" text-anchor="middle">{label}</textPath>
+  </text>
+  <text font-family="Source Sans 3, sans-serif" font-weight="700" font-size="13" letter-spacing="3" fill="currentColor">
+    <textPath href={`#${bottom}`} startOffset="50%" text-anchor="middle">★ VISITED ★</textPath>
+  </text>
+  <text x="100" y="96" text-anchor="middle" font-size="34">⛴️</text>
+  <text x="100" y="124" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="14" fill="currentColor">{when}</text>
+</svg>
+<style>
+  .stamp { opacity: .88; mix-blend-mode: multiply; flex: none; }
+</style>

@@ -1,0 +1,120 @@
+---
+import { render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Stamp from '../../components/Stamp.astro';
+import { getVisits, islandById, photosFor, fmtDate, GROUP_COLOURS, url, type Visit } from '../../lib/data';
+
+export async function getStaticPaths() {
+  const visits = await getVisits();
+  const ids = [...new Set(visits.map((v) => v.data.island))];
+  return ids.map((id) => ({ params: { id }, props: { visits: visits.filter((v) => v.data.island === id) } }));
+}
+
+const { visits } = Astro.props as { visits: Visit[] };
+const island = islandById.get(Astro.params.id!)!;
+const colour = GROUP_COLOURS[island.group];
+
+const rendered = await Promise.all(visits.map(async (v) => {
+  const { Content } = await render(v);
+  const photos = await Promise.all(photosFor(v).map(async (p) => ({
+    ...p,
+    full: (await getImage({ src: p.src, width: Math.min(p.src.width, 1800), format: 'webp' })).src,
+  })));
+  return { v, Content, photos };
+}));
+---
+<Base title={island.name} description={`Our visit to ${island.name}`}>
+  <a class="back" href={url('/')}>← Back to the map</a>
+  <header class="head">
+    <div>
+      <span class="pill" style={`background:${colour}`}>{island.group}</span>
+      <h1>{island.name}</h1>
+      {visits.length > 1 && <p class="muted">We've been {visits.length} times!</p>}
+    </div>
+    <Stamp name={island.name} date={visits[visits.length - 1].data.date} colour={colour} size={140} />
+  </header>
+
+  {rendered.map(({ v, Content, photos }) => (
+    <article class="visit">
+      {v.data.sample && <p class="sample-banner">This is a <b>sample entry</b> to show the layout. Delete its folder once you've added your first real visit.</p>}
+      {visits.length > 1 && <h2>{v.data.title ?? fmtDate(v.data.date)}</h2>}
+      <div class="layout">
+        <aside class="facts card">
+          <dl>
+            <dt>📅 When</dt><dd>{fmtDate(v.data.date)}</dd>
+            {v.data.route && <><dt>⛴️ How we got there</dt><dd>{v.data.route}</dd></>}
+            {v.data.weather && <><dt>🌦️ Weather</dt><dd>{v.data.weather}</dd></>}
+            {v.data.rating != null && <><dt>⭐ His rating</dt><dd class="stars" aria-label={`${v.data.rating} out of 5`}>{'★'.repeat(Math.round(v.data.rating))}<span>{'★'.repeat(5 - Math.round(v.data.rating))}</span></dd></>}
+          </dl>
+        </aside>
+        <div class="journal">
+          {v.data.bestBit && (
+            <blockquote class="best card"><span>The best bit, in his words</span>“{v.data.bestBit}”</blockquote>
+          )}
+          <div class="prose"><Content /></div>
+        </div>
+      </div>
+      {photos.length > 0 && (
+        <section class="gallery">
+          <h2>Photos</h2>
+          <div class="photos">
+            {photos.map((p) => (
+              <figure>
+                <a href={p.full} data-lightbox data-caption={p.caption ?? ''}>
+                  <Image src={p.src} alt={p.caption ?? `${island.name} photo`} widths={[400, 800]} sizes="(min-width: 820px) 360px, 50vw" loading="lazy" />
+                </a>
+                {p.caption && <figcaption>{p.caption}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+    </article>
+  ))}
+
+  <dialog id="lightbox"><button aria-label="Close">✕</button><img alt="" /><p></p></dialog>
+</Base>
+<script>
+  const dlg = document.getElementById('lightbox') as HTMLDialogElement;
+  const img = dlg.querySelector('img')!;
+  const cap = dlg.querySelector('p')!;
+  document.querySelectorAll<HTMLAnchorElement>('a[data-lightbox]').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      img.src = a.href;
+      cap.textContent = a.dataset.caption ?? '';
+      dlg.showModal();
+    }),
+  );
+  dlg.addEventListener('click', () => dlg.close());
+</script>
+<style>
+  .back { display: inline-block; margin-bottom: 1rem; text-decoration: none; font-weight: 600; }
+  .head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+  .head h1 { margin: .4rem 0 0; }
+  .visit + .visit { margin-top: 3.5rem; padding-top: 2rem; border-top: 2px dashed var(--line); }
+  .layout { display: grid; gap: 1.5rem; }
+  @media (min-width: 820px) { .layout { grid-template-columns: 280px 1fr; align-items: start; } .facts { position: sticky; top: 1rem; } }
+  .facts { padding: 1.1rem 1.2rem; }
+  dl { margin: 0; }
+  dt { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-top: .8rem; }
+  dt:first-child { margin-top: 0; }
+  dd { margin: .1rem 0 0; font-weight: 600; }
+  .stars { color: #e3a008; font-size: 1.4rem; letter-spacing: 2px; }
+  .stars span { color: var(--line); }
+  .best { margin: 0 0 1.4rem; padding: 1.1rem 1.3rem; border-left: 6px solid var(--accent); font: 600 1.35rem/1.4 'Fraunces', serif; color: var(--sea); }
+  .best span { display: block; font: 700 .78rem 'Source Sans 3', sans-serif; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin-bottom: .3rem; }
+  .prose { font-size: 1.08rem; max-width: 68ch; }
+  .prose :global(p:first-child) { margin-top: 0; }
+  .gallery { margin-top: 2.2rem; }
+  .photos { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+  figure { margin: 0; }
+  figure img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; cursor: zoom-in; }
+  figcaption { font-size: .9rem; color: var(--muted); margin-top: .3rem; }
+  dialog { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh; }
+  dialog::backdrop { background: rgb(5 20 30 / .88); }
+  dialog img { max-width: 96vw; max-height: 86vh; border-radius: 8px; margin: 0 auto; }
+  dialog p { color: #fff; text-align: center; margin: .5rem 0 0; }
+  dialog button { position: fixed; top: 12px; right: 16px; background: #fff; border: 0; border-radius: 50%; width: 40px; height: 40px; font-size: 1.1rem; cursor: pointer; }
+</style>

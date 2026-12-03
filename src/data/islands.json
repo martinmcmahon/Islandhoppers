@@ -1,379 +1,421 @@
 [
  {
+  "id": "isle-of-may",
+  "name": "Isle of May",
+  "group": "The Firth of Forth",
+  "lat": 56.186,
+  "lng": -2.556
+ },
+ {
+  "id": "inchcolm",
+  "name": "Inchcolm",
+  "group": "The Firth of Forth",
+  "lat": 56.03,
+  "lng": -3.3
+ },
+ {
+  "id": "inchkeith",
+  "name": "Inchkeith",
+  "group": "The Firth of Forth",
+  "lat": 56.034,
+  "lng": -3.137
+ },
+ {
+  "id": "cramond-island",
+  "name": "Cramond Island",
+  "group": "The Firth of Forth",
+  "lat": 55.997,
+  "lng": -3.296
+ },
+ {
+  "id": "bass-rock",
+  "name": "Bass Rock",
+  "group": "The Firth of Forth",
+  "lat": 56.077,
+  "lng": -2.64
+ },
+ {
+  "id": "fidra",
+  "name": "Fidra",
+  "group": "The Firth of Forth",
+  "lat": 56.073,
+  "lng": -2.785
+ },
+ {
   "id": "arran",
   "name": "Arran",
-  "group": "Clyde",
+  "group": "The Firth of Clyde",
   "lat": 55.58,
   "lng": -5.22
  },
  {
   "id": "bute",
   "name": "Bute",
-  "group": "Clyde",
+  "group": "The Firth of Clyde",
   "lat": 55.83,
   "lng": -5.08
  },
  {
   "id": "great-cumbrae",
   "name": "Great Cumbrae",
-  "group": "Clyde",
+  "group": "The Firth of Clyde",
   "lat": 55.77,
   "lng": -4.92
  },
  {
   "id": "little-cumbrae",
   "name": "Little Cumbrae",
-  "group": "Clyde",
+  "group": "The Firth of Clyde",
   "lat": 55.72,
   "lng": -4.96
  },
  {
   "id": "holy-isle",
   "name": "Holy Isle",
-  "group": "Clyde",
+  "group": "The Firth of Clyde",
   "lat": 55.53,
   "lng": -5.07
  },
  {
   "id": "inchmarnock",
   "name": "Inchmarnock",
-  "group": "Clyde",
+  "group": "The Firth of Clyde",
   "lat": 55.79,
   "lng": -5.15
  },
  {
   "id": "sanda",
   "name": "Sanda",
-  "group": "Clyde",
+  "group": "The Firth of Clyde",
   "lat": 55.28,
   "lng": -5.58
  },
  {
   "id": "islay",
   "name": "Islay",
-  "group": "Inner Hebrides",
+  "group": "Islay, Jura & Colonsay",
   "lat": 55.77,
   "lng": -6.2
  },
  {
   "id": "jura",
   "name": "Jura",
-  "group": "Inner Hebrides",
+  "group": "Islay, Jura & Colonsay",
   "lat": 55.95,
   "lng": -5.95
  },
  {
   "id": "gigha",
   "name": "Gigha",
-  "group": "Inner Hebrides",
+  "group": "Islay, Jura & Colonsay",
   "lat": 55.68,
   "lng": -5.74
  },
  {
   "id": "colonsay",
   "name": "Colonsay",
-  "group": "Inner Hebrides",
+  "group": "Islay, Jura & Colonsay",
   "lat": 56.07,
   "lng": -6.2
  },
  {
   "id": "oronsay",
   "name": "Oronsay",
-  "group": "Inner Hebrides",
+  "group": "Islay, Jura & Colonsay",
   "lat": 56.02,
   "lng": -6.25
  },
  {
   "id": "mull",
   "name": "Mull",
-  "group": "Inner Hebrides",
+  "group": "The Isle of Mull Group",
   "lat": 56.45,
   "lng": -5.95
  },
  {
   "id": "iona",
   "name": "Iona",
-  "group": "Inner Hebrides",
+  "group": "The Isle of Mull Group",
   "lat": 56.33,
   "lng": -6.41
  },
  {
   "id": "ulva",
   "name": "Ulva",
-  "group": "Inner Hebrides",
+  "group": "The Isle of Mull Group",
   "lat": 56.48,
   "lng": -6.2
  },
  {
   "id": "gometra",
   "name": "Gometra",
-  "group": "Inner Hebrides",
+  "group": "The Isle of Mull Group",
   "lat": 56.49,
   "lng": -6.29
  },
  {
   "id": "inch-kenneth",
   "name": "Inch Kenneth",
-  "group": "Inner Hebrides",
+  "group": "The Isle of Mull Group",
   "lat": 56.44,
   "lng": -6.15
  },
  {
   "id": "erraid",
   "name": "Erraid",
-  "group": "Inner Hebrides",
+  "group": "The Isle of Mull Group",
   "lat": 56.29,
   "lng": -6.36
  },
  {
   "id": "coll",
   "name": "Coll",
-  "group": "Inner Hebrides",
+  "group": "Coll, Tiree & the Small Isles",
   "lat": 56.63,
   "lng": -6.55
  },
  {
   "id": "tiree",
   "name": "Tiree",
-  "group": "Inner Hebrides",
+  "group": "Coll, Tiree & the Small Isles",
   "lat": 56.5,
   "lng": -6.88
  },
  {
   "id": "lismore",
   "name": "Lismore",
-  "group": "Inner Hebrides",
+  "group": "The Firth of Lorn & Loch Linnhe",
   "lat": 56.52,
   "lng": -5.5
  },
  {
   "id": "kerrera",
   "name": "Kerrera",
-  "group": "Inner Hebrides",
+  "group": "The Firth of Lorn & Loch Linnhe",
   "lat": 56.4,
   "lng": -5.55
  },
  {
   "id": "seil",
   "name": "Seil",
-  "group": "Inner Hebrides",
+  "group": "The Firth of Lorn & Loch Linnhe",
   "lat": 56.3,
   "lng": -5.6
  },
  {
   "id": "easdale",
   "name": "Easdale",
-  "group": "Inner Hebrides",
+  "group": "The Firth of Lorn & Loch Linnhe",
   "lat": 56.29,
   "lng": -5.66
  },
  {
   "id": "luing",
   "name": "Luing",
-  "group": "Inner Hebrides",
+  "group": "The Firth of Lorn & Loch Linnhe",
   "lat": 56.23,
   "lng": -5.64
  },
  {
   "id": "shuna",
   "name": "Shuna",
-  "group": "Inner Hebrides",
+  "group": "The Firth of Lorn & Loch Linnhe",
   "lat": 56.21,
   "lng": -5.6
  },
  {
   "id": "danna",
   "name": "Danna",
-  "group": "Inner Hebrides",
+  "group": "Islay, Jura & Colonsay",
   "lat": 55.95,
   "lng": -5.69
  },
  {
   "id": "eilean-shona",
   "name": "Eilean Shona",
-  "group": "Inner Hebrides",
+  "group": "Coll, Tiree & the Small Isles",
   "lat": 56.79,
   "lng": -5.85
  },
  {
   "id": "skye",
   "name": "Skye",
-  "group": "Inner Hebrides",
+  "group": "Skye & the North West",
   "lat": 57.3,
   "lng": -6.2
  },
  {
   "id": "raasay",
   "name": "Raasay",
-  "group": "Inner Hebrides",
+  "group": "Skye & the North West",
   "lat": 57.4,
   "lng": -6.05
  },
  {
   "id": "scalpay-skye",
   "name": "Scalpay (Skye)",
-  "group": "Inner Hebrides",
+  "group": "Skye & the North West",
   "lat": 57.3,
   "lng": -5.97
  },
  {
   "id": "soay",
   "name": "Soay",
-  "group": "Inner Hebrides",
+  "group": "Skye & the North West",
   "lat": 57.15,
   "lng": -6.22
  },
  {
   "id": "eigg",
   "name": "Eigg",
-  "group": "Inner Hebrides",
+  "group": "Coll, Tiree & the Small Isles",
   "lat": 56.9,
   "lng": -6.17
  },
  {
   "id": "muck",
   "name": "Muck",
-  "group": "Inner Hebrides",
+  "group": "Coll, Tiree & the Small Isles",
   "lat": 56.83,
   "lng": -6.24
  },
  {
   "id": "rum",
   "name": "Rùm",
-  "group": "Inner Hebrides",
+  "group": "Coll, Tiree & the Small Isles",
   "lat": 57.0,
   "lng": -6.33
  },
  {
   "id": "canna",
   "name": "Canna",
-  "group": "Inner Hebrides",
+  "group": "Coll, Tiree & the Small Isles",
   "lat": 57.06,
   "lng": -6.55
  },
  {
   "id": "sanday-small-isles",
   "name": "Sanday (Small Isles)",
-  "group": "Inner Hebrides",
+  "group": "Coll, Tiree & the Small Isles",
   "lat": 57.05,
   "lng": -6.49
  },
  {
   "id": "isle-of-ewe",
   "name": "Isle of Ewe",
-  "group": "Inner Hebrides",
+  "group": "Skye & the North West",
   "lat": 57.83,
   "lng": -5.62
  },
  {
   "id": "tanera-mor",
   "name": "Tanera Mòr",
-  "group": "Inner Hebrides",
+  "group": "Skye & the North West",
   "lat": 58.0,
   "lng": -5.4
  },
  {
   "id": "isle-martin",
   "name": "Isle Martin",
-  "group": "Inner Hebrides",
+  "group": "Skye & the North West",
   "lat": 57.94,
   "lng": -5.22
  },
  {
   "id": "lewis",
   "name": "Lewis",
-  "group": "Outer Hebrides",
+  "group": "The Outer Hebrides",
   "lat": 58.2,
   "lng": -6.6
  },
  {
   "id": "harris",
   "name": "Harris",
-  "group": "Outer Hebrides",
+  "group": "The Outer Hebrides",
   "lat": 57.85,
   "lng": -6.85
  },
  {
   "id": "great-bernera",
   "name": "Great Bernera",
-  "group": "Outer Hebrides",
+  "group": "The Outer Hebrides",
   "lat": 58.22,
   "lng": -6.85
  },
  {
   "id": "scalpay-harris",
   "name": "Scalpay (Harris)",
-  "group": "Outer Hebrides",
+  "group": "The Outer Hebrides",
   "lat": 57.86,
   "lng": -6.67
  },
  {
   "id": "berneray",
   "name": "Berneray",
-  "group": "Outer Hebrides",
+  "group": "The Outer Hebrides",
   "lat": 57.71,
   "lng": -7.18
  },
  {
   "id": "north-uist",
   "name": "North Uist",
-  "group": "Outer Hebrides",
+  "group": "The Outer Hebrides",
   "lat": 57.6,
   "lng": -7.3
  },
  {
   "id": "baleshare",
   "name": "Baleshare",
-  "group": "Outer Hebrides",
+  "group": "The Outer Hebrides",
   "lat": 57.53,
   "lng": -7.37
  },
  {
   "id": "grimsay",
   "name": "Grimsay",
-  "group": "Outer Hebrides",
+  "group": "The Outer Hebrides",
   "lat": 57.48,
   "lng": -7.23
  },
  {
   "id": "flodaigh",
   "name": "Flodaigh",
-  "group": "Outer Hebrides",
+  "group": "The Outer Hebrides",
   "lat": 57.48,
   "lng": -7.27
  },
  {
   "id": "benbecula",
   "name": "Benbecula",
-  "group": "Outer Hebrides",
+  "group": "The Outer Hebrides",
   "lat": 57.44,
   "lng": -7.32
  },
  {
   "id": "south-uist",
   "name": "South Uist",
-  "group": "Outer Hebrides",
+  "group": "The Outer Hebrides",
   "lat": 57.25,
   "lng": -7.33
  },
  {
   "id": "eriskay",
   "name": "Eriskay",
-  "group": "Outer Hebrides",
+  "group": "The Outer Hebrides",
   "lat": 57.07,
   "lng": -7.29
  },
  {
   "id": "barra",
   "name": "Barra",
-  "group": "Outer Hebrides",
+  "group": "The Outer Hebrides",
   "lat": 56.98,
   "lng": -7.47
  },
  {
   "id": "vatersay",
   "name": "Vatersay",
-  "group": "Outer Hebrides",
+  "group": "The Outer Hebrides",
   "lat": 56.93,
   "lng": -7.53
  },

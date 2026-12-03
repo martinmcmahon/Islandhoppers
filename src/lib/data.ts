@@ -5,12 +5,28 @@ import islands from '../data/islands.json';
 export type Island = (typeof islands)[number];
 export type Visit = CollectionEntry<'visits'>;
 
-export const GROUPS = ['Clyde', 'Inner Hebrides', 'Outer Hebrides', 'Orkney', 'Shetland'] as const;
+export const GROUPS = [
+  'The Firth of Forth',
+  'The Firth of Clyde',
+  'Islay, Jura & Colonsay',
+  'The Firth of Lorn & Loch Linnhe',
+  'The Isle of Mull Group',
+  'Coll, Tiree & the Small Isles',
+  'Skye & the North West',
+  'The Outer Hebrides',
+  'Orkney',
+  'Shetland',
+] as const;
 
 export const GROUP_COLOURS: Record<string, string> = {
-  Clyde: '#c2410c',
-  'Inner Hebrides': '#0f766e',
-  'Outer Hebrides': '#1d4ed8',
+  'The Firth of Forth': '#b45309',
+  'The Firth of Clyde': '#c2410c',
+  'Islay, Jura & Colonsay': '#a16207',
+  'The Firth of Lorn & Loch Linnhe': '#15803d',
+  'The Isle of Mull Group': '#0f766e',
+  'Coll, Tiree & the Small Isles': '#0e7490',
+  'Skye & the North West': '#4338ca',
+  'The Outer Hebrides': '#1d4ed8',
   Orkney: '#7c3aed',
   Shetland: '#be123c',
 };

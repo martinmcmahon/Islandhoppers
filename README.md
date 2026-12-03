@@ -1,6 +1,6 @@
 # Island Hoppers
 
-Our record of visiting every inhabited Scottish island. Built with [Astro](https://astro.build) and hosted free on GitHub Pages.
+Our record of visiting every Scottish island. Built with [Astro](https://astro.build) and hosted free on GitHub Pages.
 
 - **Home**: progress tracker by island group, a map with every island pinned (visited ones filled in), and the latest visits.
 - **All islands**: the full checklist.
@@ -59,7 +59,7 @@ Put one photo of the two of you in `src/assets/home/` (on GitHub: open that fold
 
 ## The island list
 
-`src/data/islands.json` lists 86 inhabited islands in five groups with approximate coordinates. Add, remove or move islands there and the tracker, map and checklist update.
+`src/data/islands.json` lists the islands in ten groups with approximate coordinates. Add, remove or move islands there and the tracker, map and checklist update.
 
 ## The sample entry
 

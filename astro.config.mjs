@@ -6,4 +6,5 @@ export default defineConfig({
   site: process.env.SITE || 'https://example.github.io',
   base: process.env.BASE || '/',
   trailingSlash: 'ignore',
+  build: { assets: 'assets' },
 });

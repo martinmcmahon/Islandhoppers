@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import { url } from '../lib/data';
 interface Props { title?: string; description?: string }
-const { title, description = 'Our adventure to visit every inhabited Scottish island, one ferry at a time.' } = Astro.props;
+const { title, description = 'Our adventure to visit every Scottish island, one ferry at a time.' } = Astro.props;
 const fullTitle = title ? `${title} · Island Hoppers` : 'Island Hoppers';
 ---
 <!doctype html>
@@ -30,6 +30,6 @@ const fullTitle = title ? `${title} · Island Hoppers` : 'Island Hoppers';
       </div>
     </header>
     <main><div class="wrap"><slot /></div></main>
-    <footer class="site-footer"><div class="wrap">A dad-and-son quest to set foot on every inhabited Scottish island.</div></footer>
+    <footer class="site-footer"><div class="wrap">A father and son quest to set foot on every Scottish island.</div></footer>
   </body>
 </html>

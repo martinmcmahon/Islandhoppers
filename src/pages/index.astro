@@ -3,14 +3,27 @@ import Base from '../layouts/Base.astro';
 import IslandMap from '../components/IslandMap.astro';
 import Tracker from '../components/Tracker.astro';
 import VisitCard from '../components/VisitCard.astro';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import { getVisits, visitedIslandIds } from '../lib/data';
+
+// The home page photo: whatever image is in src/assets/home/ (first one alphabetically).
+const homePhotos = import.meta.glob<{ default: ImageMetadata }>('/src/assets/home/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP}', { eager: true });
+const heroPhoto = Object.keys(homePhotos).sort().map((k) => homePhotos[k].default)[0];
 const visits = await getVisits();
 const visited = await visitedIslandIds();
 ---
 <Base>
   <section class="hero">
-    <h1>Every Scottish island. One small explorer.</h1>
-    <p class="lede">A dad and his son, a stack of ferry tickets, and a plan to set foot on every inhabited island in Scotland. Here's how far we've got.</p>
+    <div class="hero-text">
+      <h1>Every Scottish island. One small explorer.</h1>
+      <p class="lede">A dad and his son, a stack of ferry tickets, and a plan to set foot on every inhabited island in Scotland. Here's how far we've got.</p>
+    </div>
+    <figure class="hero-photo">
+      {heroPhoto
+        ? <Image src={heroPhoto} alt="Dad and son on one of our island adventures" widths={[480, 800, 1200]} sizes="(min-width: 820px) 460px, 100vw" loading="eager" />
+        : <div class="photo-placeholder"><span>📷</span>Your photo of the two of you goes here</div>}
+    </figure>
   </section>
   <Tracker visited={visited} />
   <section class="block">
@@ -25,7 +38,13 @@ const visited = await visitedIslandIds();
   </section>
 </Base>
 <style>
-  .hero { padding: .5rem 0 1.6rem; max-width: 760px; }
+  .hero { padding: .5rem 0 2rem; display: grid; gap: 1.6rem; align-items: center; }
+  @media (min-width: 820px) { .hero { grid-template-columns: 1.15fr 1fr; gap: 2.5rem; } }
+  .hero-text { min-width: 0; }
+  .hero-photo { margin: 0; transform: rotate(1.5deg); background: #fff; padding: 10px 10px 14px; border-radius: 6px; box-shadow: var(--shadow); max-width: 100%; }
+  .hero-photo img, .photo-placeholder { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 3px; }
+  .photo-placeholder { display: grid; place-content: center; text-align: center; gap: .3rem; background: var(--sand); color: var(--muted); font-weight: 600; padding: 1rem; }
+  .photo-placeholder span { font-size: 2.4rem; }
   .lede { font-size: 1.2rem; color: var(--muted); margin: 0; }
   .block { margin-top: 2.6rem; }
   .grid { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }

@@ -53,6 +53,10 @@ npm run dev                              # preview at http://localhost:4321
 
 Going back to the same island? Just add another folder (e.g. `mull-2028`). Both visits show on the island's page.
 
+## The home page photo
+
+Put one photo of the two of you in `src/assets/home/` (on GitHub: open that folder, **Add file → Upload files**). It shows at the top of the home page, resized automatically. To swap it, delete the old one and upload the new one.
+
 ## The island list
 
 `src/data/islands.json` lists 86 inhabited islands in five groups with approximate coordinates. Add, remove or move islands there and the tracker, map and checklist update.

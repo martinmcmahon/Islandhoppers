@@ -3,20 +3,33 @@ import Base from '../layouts/Base.astro';
 import Stamp from '../components/Stamp.astro';
 import { getVisits, islandById, GROUP_COLOURS, url } from '../lib/data';
 const visits = (await getVisits()).slice().reverse();
+// One stamp per island, dated from the first visit, with a count for repeat trips.
+const stamps = new Map<string, { visit: (typeof visits)[number]; count: number }>();
+for (const v of visits) {
+  const s = stamps.get(v.data.island);
+  if (s) s.count++; else stamps.set(v.data.island, { visit: v, count: 1 });
+}
 const tilts = [-9, 6, -3, 11, -12, 4, -6, 8];
 ---
 <Base title="Passport">
   <h1>Island passport</h1>
   <p class="muted">One stamp for every island we've landed on, in the order we got them.</p>
   <div class="passport card">
-    {visits.length === 0 && <p class="muted">No stamps yet!</p>}
-    {visits.map((v, n) => {
+    {stamps.size === 0 && <p class="muted">No stamps yet!</p>}
+    {[...stamps.values()].map(({ visit: v, count }, n) => {
       const isl = islandById.get(v.data.island)!;
-      return <a href={url(`/islands/${isl.id}/`)} title={isl.name}><Stamp name={isl.name} date={v.data.date} colour={GROUP_COLOURS[isl.group]} tilt={tilts[n % tilts.length]} /></a>;
+      return (
+        <a class="stamp-link" href={url(`/islands/${isl.id}/`)} title={count > 1 ? `${isl.name}: ${count} visits` : isl.name}>
+          <Stamp name={isl.name} date={v.data.date} colour={GROUP_COLOURS[isl.group]} tilt={tilts[n % tilts.length]} />
+          {count > 1 && <span class="times" style={`background:${GROUP_COLOURS[isl.group]}`}>×{count}</span>}
+        </a>
+      );
     })}
   </div>
 </Base>
 <style>
+  .stamp-link { position: relative; display: block; }
+  .times { position: absolute; top: 6px; right: 6px; color: #fff; font: 700 .95rem 'Source Sans 3', sans-serif; padding: .1rem .5rem; border-radius: 999px; transform: rotate(8deg); }
   .passport { padding: 2rem 1rem; display: flex; flex-wrap: wrap; gap: 1.2rem; justify-content: center;
     background: #f7f5ee repeating-linear-gradient(0deg, transparent 0 31px, rgb(11 57 84 / .06) 31px 32px); }
 </style>

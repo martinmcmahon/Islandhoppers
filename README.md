@@ -63,4 +63,22 @@ Going back to the same island? Just add another folder (e.g. `mull-2028`). Both 
 
 ## Hosting
 
-`.github/workflows/deploy.yml` builds and publishes to GitHub Pages on every push to `main`. In the repository go to **Settings → Pages** and set **Source** to **GitHub Actions** once.
+The site lives at **https://islandhoppers.co.uk**. `.github/workflows/deploy.yml` builds and publishes to GitHub Pages on every push to `main`.
+
+One-off setup in the repository's **Settings → Pages**: set **Source** to **GitHub Actions**, enter `islandhoppers.co.uk` as the custom domain, and tick **Enforce HTTPS** once the certificate is ready.
+
+DNS records at the domain registrar:
+
+| Type  | Host / Name | Value |
+|-------|-------------|-------|
+| A     | @           | 185.199.108.153 |
+| A     | @           | 185.199.109.153 |
+| A     | @           | 185.199.110.153 |
+| A     | @           | 185.199.111.153 |
+| AAAA  | @           | 2606:50c0:8000::153 |
+| AAAA  | @           | 2606:50c0:8001::153 |
+| AAAA  | @           | 2606:50c0:8002::153 |
+| AAAA  | @           | 2606:50c0:8003::153 |
+| CNAME | www         | YOUR-GITHUB-USERNAME.github.io |
+
+Remove any parking-page A or CNAME records the registrar added for `@` and `www`.

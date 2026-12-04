@@ -39,7 +39,7 @@ The `island` value must be one of the ids in `src/data/islands.json` (lower case
 
 - Drop them straight from your phone into the visit folder, as JPG, PNG or WebP. They're resized and converted automatically when the site builds, so pages stay quick on a ferry signal.
 - They appear in filename order. Prefix with `01-`, `02-` to control it.
-- The first photo is the cover unless you add `cover: ./favourite.jpg`.
+- The main image (shown at the top of the island page and on the home page under Latest adventures) is the first photo, unless you add `cover: ./favourite.jpg`. It is not repeated in the gallery.
 - iPhone HEIC photos need converting to JPG first (on iPhone: Settings → Camera → Formats → Most Compatible).
 - Keep each original under about 10 MB.
 

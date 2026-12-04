@@ -3,7 +3,7 @@ import { render } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Stamp from '../../components/Stamp.astro';
-import { getVisits, islandById, photosFor, fmtDate, fmtRange, GROUP_COLOURS, url, type Visit } from '../../lib/data';
+import { getVisits, islandById, photosFor, coverFor, fmtDate, fmtRange, GROUP_COLOURS, url, type Visit } from '../../lib/data';
 
 export async function getStaticPaths() {
   const visits = await getVisits();
@@ -17,11 +17,14 @@ const colour = GROUP_COLOURS[island.group];
 
 const rendered = await Promise.all(visits.map(async (v) => {
   const { Content } = await render(v);
-  const photos = await Promise.all(photosFor(v).map(async (p) => ({
+  // The main image sits at the top of the visit; the gallery shows the rest.
+  const cover = coverFor(v);
+  const photos = await Promise.all(photosFor(v).filter((p) => p.src.src !== cover?.src).map(async (p) => ({
     ...p,
     full: (await getImage({ src: p.src, width: Math.min(p.src.width, 1800), format: 'webp' })).src,
   })));
-  return { v, Content, photos };
+  const coverCaption = cover ? photosFor(v).find((p) => p.src.src === cover.src)?.caption : undefined;
+  return { v, Content, photos, cover, coverCaption };
 }));
 ---
 <Base title={island.name} description={`Our visit to ${island.name}`}>
@@ -35,9 +38,15 @@ const rendered = await Promise.all(visits.map(async (v) => {
     <Stamp name={island.stampName ?? island.name} date={visits[visits.length - 1].data.date} colour={colour} size={140} />
   </header>
 
-  {rendered.map(({ v, Content, photos }) => (
+  {rendered.map(({ v, Content, photos, cover, coverCaption }) => (
     <article class="visit">
       {v.data.sample && <p class="sample-banner"><b>Example entry.</b> The text, rating and best bit here are made up to show what goes where. Martin will replace them with the real story.</p>}
+      {cover && (
+        <figure class="main-photo">
+          <Image src={cover} alt={coverCaption ?? `${island.name}`} widths={[600, 1000, 1600]} sizes="(min-width: 1100px) 1068px, 100vw" loading={v === visits[0] ? 'eager' : 'lazy'} />
+          {coverCaption && <figcaption>{coverCaption}</figcaption>}
+        </figure>
+      )}
       {visits.length > 1 && <h2>{v.data.title ?? fmtDate(v.data.date)}</h2>}
       <div class="layout">
         <aside class="facts card">
@@ -94,6 +103,9 @@ const rendered = await Promise.all(visits.map(async (v) => {
   .head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
   .head h1 { margin: .4rem 0 0; }
   .visit + .visit { margin-top: 3.5rem; padding-top: 2rem; border-top: 2px dashed var(--line); }
+  .main-photo { margin: 0 0 1.6rem; }
+  .main-photo img { width: 100%; max-height: 560px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); }
+  .main-photo figcaption { font-size: .9rem; color: var(--muted); margin-top: .4rem; }
   .layout { display: grid; gap: 1.5rem; }
   @media (min-width: 820px) { .layout { grid-template-columns: 280px 1fr; align-items: start; } .facts { position: sticky; top: 1rem; } }
   .facts { padding: 1.1rem 1.2rem; }

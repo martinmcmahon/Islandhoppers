@@ -5,6 +5,7 @@ route: ""
 weather: ""
 # rating: 5
 bestBit: ""
+cover: ./main.jpg
 ---
 
 Journal coming soon.

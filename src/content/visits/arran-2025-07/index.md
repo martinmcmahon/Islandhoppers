@@ -7,11 +7,6 @@ route: CalMac ferry from Ardrossan to Brodick (55 minutes)
 weather: Hot and sunny, barely a breath of wind on the top
 rating: 5
 bestBit: "Getting to the very top and seeing the whole island below us."
-captions:
-  01-summit.jpg: Made it! On the summit
-  02-ferry.jpg: Example caption for a ferry photo
-  03-walk.jpg: Example caption for a walking photo
-  04-beach.jpg: Example caption for a beach photo
 sample: true
 ---
 

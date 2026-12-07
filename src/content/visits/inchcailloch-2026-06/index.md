@@ -5,13 +5,6 @@ route: Speedboat from Portnellan Farm
 weather: Dry but overcast
 rating: 5
 bestBit: "The speedboat ride, it was really fast"
-captions:
-  01.jpg: Setting off across Loch Lomond
-  02.jpg: Watching the loch fly past
-  03.jpg: Arriving at the Inchcailloch jetty
-  04.jpg: Barbecue lunch on the shore
-  05.jpg: At the nature reserve sign
-  06.jpg: Exploring the woods
 ---
 
 We camped the night before at Cashel Campsite on the shores of Loch Lomond. James was brave enough to go for a dip.
